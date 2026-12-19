@@ -1,0 +1,34 @@
+---
+import "../styles/global.css";
+const { title, version } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>{title} | Cvera — NorStar Systems LLC</title>
+  </head>
+  <body class="bg-white text-gray-900">
+    <main class="policy mx-auto max-w-3xl px-6 py-16">
+      <nav aria-label="Main navigation"><a href="/">Cvera</a> · <a href="/support">Support</a></nav>
+      <h1>{title}</h1>
+      <p class="text-sm text-gray-600">Version {version}</p>
+      <slot />
+    </main>
+    <footer class="mx-auto max-w-3xl border-t border-gray-200 px-6 py-8 text-sm text-gray-600">
+      <p>Cvera is a product brand operated by NorStar Systems LLC.</p>
+      <nav aria-label="Policy navigation"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/support">Support</a></nav>
+      <p>© {new Date().getFullYear()} NorStar Systems LLC.</p>
+    </footer>
+  </body>
+</html>
+<style>
+  .policy :global(h1) { font-size: 2.4rem; font-weight: 600; margin: 2rem 0 1.5rem; }
+  .policy :global(h2) { font-size: 1.5rem; font-weight: 600; margin: 2rem 0 .8rem; }
+  .policy :global(h3) { font-size: 1.15rem; font-weight: 600; margin: 1.5rem 0 .6rem; }
+  .policy :global(p), .policy :global(ul), .policy :global(ol) { margin: 1rem 0; line-height: 1.75; }
+  .policy :global(ul) { padding-left: 1.5rem; list-style: disc; }
+  .policy :global(ol) { padding-left: 1.5rem; list-style: decimal; }
+  .policy :global(a), footer a { text-decoration: underline; text-underline-offset: .15em; }
+</style>
